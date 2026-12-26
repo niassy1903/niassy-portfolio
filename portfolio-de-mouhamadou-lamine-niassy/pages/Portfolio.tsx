@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { PROJECTS } from '../constants';
 import { ArrowDownRight, ArrowUpRight, Github, Lock, Sparkles } from 'lucide-react';
+import { Magnetic, Tilt } from '../components/InteractionEffects';
 
 export const Portfolio: React.FC = () => {
   const reduceMotion = useReducedMotion();
@@ -18,16 +19,16 @@ export const Portfolio: React.FC = () => {
           className="projects-heading mb-14 flex flex-col justify-between gap-7 md:mb-16 md:flex-row md:items-end"
         >
           <div className="max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/75 px-4 py-2 text-[10px] font-black uppercase tracking-[.22em] text-blue-800 shadow-sm">
-              <Sparkles size={13} className="text-[#c89020]" /> Projets sélectionnés · {String(PROJECTS.length).padStart(2, '0')}
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-[10px] font-black uppercase tracking-[.22em] text-teal-light shadow-sm">
+              <Sparkles size={13} className="text-mist" /> Projets sélectionnés · {String(PROJECTS.length).padStart(2, '0')}
             </div>
-            <h2 className="text-5xl font-black leading-[.95] tracking-[-.06em] text-slate-950 md:text-7xl">
+            <h2 className="text-5xl font-black leading-[.95] tracking-[-.06em] text-mist md:text-7xl">
               Du concret,<br /><span className="projects-heading-accent">ligne après ligne.</span>
             </h2>
           </div>
           <div className="max-w-sm md:pb-1">
-            <p className="text-base leading-7 text-slate-600">Des applications web aux systèmes connectés, voici quelques projets pensés et réalisés pour répondre à des besoins réels.</p>
-            <div className="mt-5 flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[.2em] text-blue-800"><span className="projects-live-dot" /> Web · IoT · Solutions métier</div>
+            <p className="text-base leading-7 text-mist-muted">Des applications web aux systèmes connectés, voici quelques projets pensés et réalisés pour répondre à des besoins réels.</p>
+            <div className="mt-5 flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[.2em] text-teal-light"><span className="projects-live-dot" /> Web · IoT · Solutions métier</div>
           </div>
         </motion.div>
 
@@ -39,13 +40,15 @@ export const Portfolio: React.FC = () => {
             const primaryLabel = project.demo ? 'Voir le projet' : hasRepository ? 'Code source' : 'Découvrir';
 
             return (
+              <Tilt key={project.id} maxTilt={5}>
               <motion.article
                 key={project.id}
                 initial={reduceMotion ? false : { opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: .15 }}
                 transition={{ duration: .55, delay: reduceMotion ? 0 : Math.min(index % 2, 1) * .1, ease: [.2, .8, .2, 1] }}
-                className={`project-card group ${isFeatured ? 'project-card--featured' : ''}`}
+                className={`project-card group tilt-card ${isFeatured ? 'project-card--featured' : ''}`}
+                data-cursor="Voir"
               >
                 <div className="project-visual">
                   {project.image ? (
@@ -86,6 +89,7 @@ export const Portfolio: React.FC = () => {
                   </div>
                 </div>
               </motion.article>
+              </Tilt>
             );
           })}
         </div>
@@ -97,7 +101,7 @@ export const Portfolio: React.FC = () => {
           className="projects-contact mt-14 flex flex-col items-start justify-between gap-6 rounded-[2rem] px-7 py-8 md:mt-16 md:flex-row md:items-center md:px-10 md:py-9"
         >
           <div><span>Le prochain peut être le vôtre.</span><p>Parlons de votre idée et construisons quelque chose d’utile.</p></div>
-          <a href="#contact" className="projects-contact-link">Démarrer une conversation <ArrowUpRight size={17} /></a>
+          <Magnetic><a href="#contact" className="projects-contact-link">Démarrer une conversation <ArrowUpRight size={17} /></a></Magnetic>
         </motion.div>
       </div>
     </section>

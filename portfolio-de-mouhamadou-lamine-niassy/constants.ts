@@ -23,25 +23,25 @@ export const SERVICES: Service[] = [
     title: "Développement Web & Mobile",
     description: "Applications web fullstack avec React, Angular, Laravel et Node.js, ainsi que des applications mobiles multiplateformes avec Flutter.",
     icon: "Layout",
-    color: "bg-blue-600"
+    color: "bg-pumpkin"
   },
   {
     title: "Réseaux & systèmes",
     description: "Configuration de routeurs, commutateurs et serveurs, résolution de problèmes réseau et mise en place de services DNS, DHCP et Proxy.",
     icon: "Cpu",
-    color: "bg-indigo-600"
+    color: "bg-pumpkin"
   },
   {
     title: "Vidéosurveillance",
     description: "Installation, configuration, entretien et dépannage de caméras de surveillance, avec intervention sur site chez les clients.",
     icon: "Globe",
-    color: "bg-emerald-600"
+    color: "bg-pumpkin"
   },
   {
     title: "IoT & systèmes connectés",
     description: "Prototypes et systèmes connectés autour d’ESP32, Arduino, Raspberry Pi et MQTT, avec capteurs et tableaux de bord temps réel.",
     icon: "Smartphone",
-    color: "bg-rose-600"
+    color: "bg-mist"
   }
 ];
 

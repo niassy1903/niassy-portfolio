@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { PERSONAL_INFO } from '../constants';
+import { Magnetic } from '../components/InteractionEffects';
 import { ArrowRight, ArrowUpRight, Check, Github, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Send, Sparkles } from 'lucide-react';
 
 const WHATSAPP_NUMBER = '221704611894';
@@ -37,8 +38,8 @@ export const Contact: React.FC = () => {
           className="mb-12 md:mb-16"
         >
           <span className="contact-kicker"><span /> Prenons contact</span>
-          <h2 className="mt-5 max-w-4xl text-5xl font-black leading-[.95] tracking-[-.06em] text-slate-950 md:text-7xl">Une idée ?<br /><span>On la construit ensemble.</span></h2>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 md:text-lg">Parlez-moi de votre besoin en développement web, réseaux, vidéosurveillance ou IoT. Je vous répondrai avec plaisir.</p>
+          <h2 className="mt-5 max-w-4xl text-5xl font-black leading-[.95] tracking-[-.06em] text-mist md:text-7xl">Une idée ?<br /><span>On la construit ensemble.</span></h2>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-mist-muted md:text-lg">Parlez-moi de votre besoin en développement web, réseaux, vidéosurveillance ou IoT. Je vous répondrai avec plaisir.</p>
         </motion.div>
 
         <div className="contact-layout grid gap-6 lg:grid-cols-[.92fr_1.08fr] lg:gap-7">
@@ -53,32 +54,34 @@ export const Contact: React.FC = () => {
             <div className="contact-info-content relative z-10 flex h-full flex-col">
               <div className="contact-status"><span /> Disponible pour de nouveaux projets</div>
               <h3 className="mt-7 text-3xl font-black leading-tight tracking-[-.04em] md:text-4xl">Chaque projet commence par une conversation.</h3>
-              <p className="mt-4 max-w-md text-sm leading-7 text-blue-100/80">Un message suffit pour commencer. Écrivez-moi directement sur WhatsApp ou choisissez le moyen de contact qui vous convient.</p>
+              <p className="mt-4 max-w-md text-sm leading-7 text-mist/80">Un message suffit pour commencer. Écrivez-moi directement sur WhatsApp ou choisissez le moyen de contact qui vous convient.</p>
 
               <div className="contact-illustration" aria-hidden="true">
                 <div className="contact-illustration-ring contact-illustration-ring--one" />
                 <div className="contact-illustration-ring contact-illustration-ring--two" />
                 <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M89 149h137" stroke="#A9C8FF" strokeOpacity=".3" strokeDasharray="4 7" />
+                  <path d="M89 149h137" stroke="#B7E3DE" strokeOpacity=".3" strokeDasharray="4 7" />
                   <g className="contact-chat-bubble">
-                    <rect x="82" y="30" width="164" height="104" rx="22" fill="#F8FBFF" />
-                    <path d="m112 134-11 19 30-19" fill="#F8FBFF" />
-                    <circle cx="112" cy="82" r="6" fill="#3D76D5" className="contact-chat-dot contact-chat-dot--one" />
-                    <circle cx="145" cy="82" r="6" fill="#3D76D5" className="contact-chat-dot contact-chat-dot--two" />
-                    <circle cx="178" cy="82" r="6" fill="#3D76D5" className="contact-chat-dot contact-chat-dot--three" />
-                    <path d="M104 105h119" stroke="#DFE9F8" strokeWidth="5" strokeLinecap="round" />
+                    <rect x="82" y="30" width="164" height="104" rx="22" fill="#B7E3DE" />
+                    <path d="m112 134-11 19 30-19" fill="#B7E3DE" />
+                    <circle cx="112" cy="82" r="6" fill="#00827C" className="contact-chat-dot contact-chat-dot--one" />
+                    <circle cx="145" cy="82" r="6" fill="#00827C" className="contact-chat-dot contact-chat-dot--two" />
+                    <circle cx="178" cy="82" r="6" fill="#00827C" className="contact-chat-dot contact-chat-dot--three" />
+                    <path d="M104 105h119" stroke="#B7E3DE" strokeWidth="5" strokeLinecap="round" />
                   </g>
-                  <g className="contact-chat-spark contact-chat-spark--one"><path d="M61 61v15m-7.5-7.5h15" stroke="#F2C969" strokeWidth="3" strokeLinecap="round" /></g>
-                  <g className="contact-chat-spark contact-chat-spark--two"><path d="M263 105v12m-6-6h12" stroke="#8DB4FF" strokeWidth="3" strokeLinecap="round" /></g>
-                  <circle cx="257" cy="49" r="22" fill="#54C68E" />
-                  <path d="M249 42c1-2 3-2 4 0l3 5c1 1 0 2-1 3l-2 2c2 4 5 6 9 8l2-3c1-1 2-1 3 0l4 3c1 1 1 2 0 4-2 4-5 5-8 4-10-3-20-13-22-22-1-2 2-5 4-5Z" fill="#fff" />
-                  <circle cx="257" cy="49" r="28" stroke="#71D7A7" strokeOpacity=".3" className="contact-wa-ring" />
+                  <g className="contact-chat-spark contact-chat-spark--one"><path d="M61 61v15m-7.5-7.5h15" stroke="#B7E3DE" strokeWidth="3" strokeLinecap="round" /></g>
+                  <g className="contact-chat-spark contact-chat-spark--two"><path d="M263 105v12m-6-6h12" stroke="#00827C" strokeWidth="3" strokeLinecap="round" /></g>
+                  <circle cx="257" cy="49" r="22" fill="#FF7518" />
+                  <path d="M249 42c1-2 3-2 4 0l3 5c1 1 0 2-1 3l-2 2c2 4 5 6 9 8l2-3c1-1 2-1 3 0l4 3c1 1 1 2 0 4-2 4-5 5-8 4-10-3-20-13-22-22-1-2 2-5 4-5Z" fill="#012624" />
+                  <circle cx="257" cy="49" r="28" stroke="#FF7518" strokeOpacity=".3" className="contact-wa-ring" />
                 </svg>
               </div>
 
-              <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="contact-whatsapp-button">
-                <MessageCircle size={19} /> <span><strong>Écrire sur WhatsApp</strong><small>{WHATSAPP_DISPLAY}</small></span><ArrowUpRight size={18} className="contact-whatsapp-arrow" />
-              </a>
+              <Magnetic>
+                <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="contact-whatsapp-button">
+                  <MessageCircle size={19} /> <span><strong>Écrire sur WhatsApp</strong><small>{WHATSAPP_DISPLAY}</small></span><ArrowUpRight size={18} className="contact-whatsapp-arrow" />
+                </a>
+              </Magnetic>
 
               <div className="contact-details mt-7">
                 <a href={`mailto:${PERSONAL_INFO.email}`} className="contact-detail-row"><span className="contact-detail-icon"><Mail size={16} /></span><span><small>EMAIL</small><strong>{PERSONAL_INFO.email}</strong></span><ArrowRight size={14} /></a>
@@ -109,7 +112,7 @@ export const Contact: React.FC = () => {
                 <span className="contact-form-kicker">Message préparé</span>
                 <h3>Il ne reste qu’à l’envoyer.</h3>
                 <p>Votre message est préparé avec le sujet et vos coordonnées. Ouvrez WhatsApp pour le relire puis l’envoyer.</p>
-                <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="contact-submit-button">Ouvrir WhatsApp <ArrowUpRight size={17} /></a>
+                <Magnetic className="magnetic--full"><a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="contact-submit-button">Ouvrir WhatsApp <ArrowUpRight size={17} /></a></Magnetic>
               </motion.div>
             ) : (
               <>
@@ -122,7 +125,7 @@ export const Contact: React.FC = () => {
                   <div className="contact-field"><label htmlFor="contact-subject">Sujet</label><select id="contact-subject" name="subject" defaultValue="Développement web / mobile"><option>Développement web / mobile</option><option>Réseaux & télécommunications</option><option>Vidéosurveillance</option><option>IoT & systèmes connectés</option><option>Autre projet</option></select></div>
                   <div className="contact-field"><label htmlFor="contact-message">Votre message</label><textarea id="contact-message" name="message" required rows={5} placeholder="Décrivez votre idée, votre besoin ou le défi que vous souhaitez relever…" /></div>
                   <p className="contact-form-note"><MessageCircle size={14} /> Votre message sera préparé dans WhatsApp pour que vous puissiez l’envoyer.</p>
-                  <button type="submit" className="contact-submit-button">Continuer sur WhatsApp <ArrowRight size={17} /></button>
+                  <Magnetic className="magnetic--full"><button type="submit" className="contact-submit-button">Continuer sur WhatsApp <ArrowRight size={17} /></button></Magnetic>
                 </form>
               </>
             )}
