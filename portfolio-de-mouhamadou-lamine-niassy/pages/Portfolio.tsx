@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { PROJECTS } from '../constants';
 import { ArrowDownRight, ArrowUpRight, Github, Lock, Sparkles } from 'lucide-react';
 import { Magnetic, Tilt } from '../components/InteractionEffects';
+import { ProjectorTitle } from '../components/VisualEffects';
 
 export const Portfolio: React.FC = () => {
   const reduceMotion = useReducedMotion();
@@ -22,9 +23,11 @@ export const Portfolio: React.FC = () => {
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-[10px] font-black uppercase tracking-[.22em] text-teal-light shadow-sm">
               <Sparkles size={13} className="text-mist" /> Projets sélectionnés · {String(PROJECTS.length).padStart(2, '0')}
             </div>
-            <h2 className="text-5xl font-black leading-[.95] tracking-[-.06em] text-mist md:text-7xl">
-              Du concret,<br /><span className="projects-heading-accent">ligne après ligne.</span>
-            </h2>
+            <ProjectorTitle>
+              <h2 className="text-5xl font-black leading-[.95] tracking-[-.06em] text-mist md:text-7xl">
+                Du concret,<br /><span className="projects-heading-accent">ligne après ligne.</span>
+              </h2>
+            </ProjectorTitle>
           </div>
           <div className="max-w-sm md:pb-1">
             <p className="text-base leading-7 text-mist-muted">Des applications web aux systèmes connectés, voici quelques projets pensés et réalisés pour répondre à des besoins réels.</p>

@@ -3,13 +3,14 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { PERSONAL_INFO } from '../constants';
 import { Target, Zap, Shield, Cpu, Quote } from 'lucide-react';
+import { AnimatedCounter } from '../components/VisualEffects';
 
 export const About: React.FC = () => {
-  const stats = [
-    { label: "Projets", val: "8+", icon: <Zap className="text-mist" /> },
-    { label: "Domaines", val: "3 axes", icon: <Target className="text-teal-light" /> },
-    { label: "Missions terrain", val: "2025+", icon: <Shield className="text-teal-light" /> },
-    { label: "Systèmes", val: "IoT", icon: <Cpu className="text-teal-light" /> },
+  const stats: { label: string; icon: React.ReactNode; value?: number; suffix?: string; start?: number; text?: string }[] = [
+    { label: "Projets", value: 8, suffix: "+", icon: <Zap className="text-mist" /> },
+    { label: "Domaines", value: 3, suffix: " axes", icon: <Target className="text-teal-light" /> },
+    { label: "Missions terrain", value: 2025, suffix: "+", start: 2020, icon: <Shield className="text-teal-light" /> },
+    { label: "Systèmes", text: "IoT", icon: <Cpu className="text-teal-light" /> },
   ];
 
   return (
@@ -81,7 +82,7 @@ export const About: React.FC = () => {
                 <div className="mb-4 p-3 bg-surface rounded-2xl shadow-sm group-hover:scale-110 transition-transform">
                   {s.icon}
                 </div>
-                <div className="text-3xl font-black text-mist mb-1">{s.val}</div>
+                <div className="text-3xl font-black text-mist mb-1">{s.value !== undefined ? <AnimatedCounter value={s.value} suffix={s.suffix} start={s.start} /> : s.text}</div>
                 <div className="text-[10px] font-black text-mist-muted uppercase tracking-widest">{s.label}</div>
               </motion.div>
             ))}

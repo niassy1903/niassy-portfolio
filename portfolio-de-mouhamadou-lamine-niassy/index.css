@@ -651,3 +651,60 @@ body.custom-cursor-active select { cursor: default; }
   html { scroll-behavior: auto; }
   .sequence-flash { display: none; }
 }
+
+/* Effets visuels : particules, projecteur, vedette et technologies */
+.particle-network {
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%; pointer-events: none; opacity: .52;
+}
+.projector-title { position: relative; display: inline-block; max-width: 100%; }
+.projector-title-glow {
+  position: absolute; inset: -1.5rem -2rem; z-index: 0;
+  pointer-events: none; opacity: 0; filter: blur(14px);
+  background: radial-gradient(circle at var(--projector-x, 50%) var(--projector-y, 50%), rgba(255,117,24,.22), rgba(0,130,124,.12) 35%, transparent 68%);
+  transition: opacity .3s ease;
+}
+.projector-title:hover .projector-title-glow { opacity: 1; }
+.projector-title-content { position: relative; z-index: 1; }
+.projector-title:hover .projector-title-content h2 { text-shadow: 0 0 28px rgba(102,199,192,.2); }
+
+.project-card--featured {
+  position: relative; border-color: rgba(255,117,24,.55);
+  box-shadow: 0 0 0 1px rgba(255,117,24,.12), 0 24px 70px -35px rgba(255,117,24,.35);
+}
+.project-card--featured::before {
+  position: absolute; inset: -1px; z-index: 2; content: '';
+  padding: 1px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(120deg, var(--pumpkin), var(--teal-light), var(--pumpkin));
+  background-size: 200% 200%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: featured-border 5s linear infinite;
+}
+@keyframes featured-border {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.tech-marquee {
+  overflow: hidden; padding: 1rem 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: rgba(1,38,36,.72);
+}
+.tech-marquee-track { display: flex; width: max-content; animation: tech-marquee 30s linear infinite; }
+.tech-marquee-group { display: flex; flex-shrink: 0; align-items: center; }
+.tech-marquee-group > span {
+  display: inline-flex; align-items: center; gap: 1.5rem; padding-right: 1.5rem;
+  color: var(--mist-muted); font-size: .68rem; font-weight: 800;
+  letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+}
+.tech-marquee-group i { color: var(--pumpkin); font-style: normal; font-size: .7rem; }
+.tech-marquee:hover .tech-marquee-track { animation-play-state: paused; }
+@keyframes tech-marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee-track { animation: none; }
+  .projector-title-glow { display: none; }
+  .project-card--featured::before { animation: none; }
+}

@@ -163,7 +163,7 @@ const App: React.FC = () => {
                 onClick={(e) => scrollToSection(e, 'contact')}
                 className="bg-pumpkin text-bottle px-8 py-3 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] hover:bg-pumpkin-hover transition-all shadow-xl shadow-black/20"
               >
-                Lancer un projet
+                Me contacter
               </a>
             </Magnetic>
           </div>
