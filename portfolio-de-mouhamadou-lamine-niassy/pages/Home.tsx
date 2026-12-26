@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowRight, Code2, Cpu, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, Code2, Cpu } from 'lucide-react';
 import { PERSONAL_INFO } from '../constants';
 import { Magnetic } from '../components/InteractionEffects';
 import { DecodedText, ParticleNetwork, TechMarquee } from '../components/VisualEffects';
@@ -43,7 +43,7 @@ export const Home: React.FC = () => {
             </motion.h1>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .35 }} className="mt-7 flex min-h-8 items-center gap-3 text-base font-semibold text-mist-muted md:text-lg">
               <span className="h-px w-8 bg-pumpkin" /><span key={momentIndex} className="role-swap">{moment.role}</span>
-              <Sparkles size={16} className="text-teal-light" aria-hidden="true" />
+
             </motion.div>
             <div className="sequence-dots" aria-hidden="true">
               {moments.map((_, index) => <span key={index} className={index === momentIndex ? 'is-active' : ''} />)}

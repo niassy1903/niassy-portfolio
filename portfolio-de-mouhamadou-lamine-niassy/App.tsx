@@ -251,7 +251,7 @@ const App: React.FC = () => {
           <div className="flex flex-col md:flex-row justify-between items-center pt-16 border-t border-line gap-8">
             <div className="flex items-center gap-4">
                <div className="w-8 h-8 bg-pumpkin rounded-lg flex items-center justify-center text-bottle font-black text-sm">MLN</div>
-               <span className="text-mist-muted text-[10px] font-black uppercase tracking-[0.4em]">Mouhamadou Lamine Niassy • © {new Date().getFullYear()}</span>
+               <span className="text-mist-muted text-[10px] font-black uppercase tracking-[0.4em]">Mouhamadou Lamine Niassy • © 2027</span>
             </div>
             
             <button 

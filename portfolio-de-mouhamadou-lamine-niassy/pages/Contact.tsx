@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { PERSONAL_INFO } from '../constants';
 import { Magnetic } from '../components/InteractionEffects';
-import { ArrowRight, ArrowUpRight, Check, Github, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Send, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Github, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 
 const WHATSAPP_NUMBER = '221704611894';
 const WHATSAPP_DISPLAY = '+221 70 461 18 94';
@@ -132,7 +132,7 @@ export const Contact: React.FC = () => {
           </motion.div>
         </div>
 
-        <div className="contact-bottom-note"><span>Réponse directe, échange humain.</span><span><Sparkles size={13} /> Mouhamadou Lamine Niassy</span></div>
+        <div className="contact-bottom-note"><span>Réponse directe, échange humain.</span><span>Mouhamadou Lamine Niassy</span></div>
       </div>
     </section>
   );

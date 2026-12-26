@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { EDUCATION, EXPERIENCE, PERSONAL_INFO, SKILLS } from '../constants';
-import { ArrowDown, ArrowUpRight, Briefcase, Code2, Cpu, Download, GraduationCap, Heart, Network, Server, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Briefcase, Code2, Cpu, Download, GraduationCap, Globe, Heart, Network, Server, ShieldCheck } from 'lucide-react';
 
 const skillIcons = [Code2, Server, Network, ShieldCheck, Cpu];
 
@@ -19,7 +19,7 @@ export const Resume: React.FC = () => {
           className="resume-cover mb-16 grid overflow-hidden rounded-[2rem] md:grid-cols-[.9fr_1.1fr] md:rounded-[2.5rem]"
         >
           <div className="resume-cover-copy relative z-10 flex flex-col items-start justify-center px-7 py-10 md:px-12 md:py-14">
-            <div className="resume-eyebrow"><span className="resume-eyebrow-spark"><Sparkles size={12} /></span> Parcours · Compétences · Projets</div>
+            <div className="resume-eyebrow">Parcours · Compétences · Projets</div>
             <h2 className="mt-6 text-4xl font-black leading-[.98] tracking-[-.06em] text-white md:text-6xl">Mon CV,<br /><span>du code au terrain.</span></h2>
             <p className="mt-5 max-w-lg text-sm leading-7 text-mist/80 md:text-base">Développement fullstack, réseaux, vidéosurveillance et IoT : découvrez les expériences et formations qui façonnent mon profil.</p>
             <div className="mt-7 flex flex-wrap gap-2">
@@ -134,7 +134,7 @@ export const Resume: React.FC = () => {
 
         <div className="resume-skill-grid mb-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SKILLS.map((category, index) => {
-            const Icon = skillIcons[index] || Sparkles;
+            const Icon = skillIcons[index] || Code2;
             return (
               <motion.article
                 key={category.title}
@@ -154,7 +154,7 @@ export const Resume: React.FC = () => {
 
         <div className="resume-extras grid gap-5 md:grid-cols-[1fr_1.25fr_1fr]">
           <div className="resume-extra-card">
-            <span className="resume-extra-icon"><Sparkles size={17} /></span><div><span>LANGUES</span><h4>Français courant</h4><p>Anglais technique, lecture et documentation</p></div>
+            <span className="resume-extra-icon"><Globe size={17} /></span><div><span>LANGUES</span><h4>Français courant</h4><p>Anglais technique, lecture et documentation</p></div>
           </div>
           <div className="resume-extra-card resume-extra-card--quote">
             <span className="resume-quote-mark">“</span><div><span>MON APPROCHE</span><h4>Curieux, rigoureux, toujours prêt à apprendre.</h4><p>Du travail d’équipe au dépannage sur site, je m’adapte au besoin du projet.</p></div>
@@ -164,7 +164,7 @@ export const Resume: React.FC = () => {
           </div>
         </div>
 
-        <div className="resume-footer-note mt-10"><span><span className="resume-footer-pulse" /> {PERSONAL_INFO.address}</span><span>Conçu avec méthode & curiosité <Sparkles size={13} /></span></div>
+        <div className="resume-footer-note mt-10"><span><span className="resume-footer-pulse" /> {PERSONAL_INFO.address}</span><span>Conçu avec méthode & curiosité</span></div>
       </div>
     </section>
   );

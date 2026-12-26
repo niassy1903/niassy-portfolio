@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { PROJECTS } from '../constants';
-import { ArrowDownRight, ArrowUpRight, Github, Lock, Sparkles } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Code2, Github, Lock } from 'lucide-react';
 import { Magnetic, Tilt } from '../components/InteractionEffects';
 import { ProjectorTitle } from '../components/VisualEffects';
 
@@ -21,7 +21,7 @@ export const Portfolio: React.FC = () => {
         >
           <div className="max-w-3xl">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-[10px] font-black uppercase tracking-[.22em] text-teal-light shadow-sm">
-              <Sparkles size={13} className="text-mist" /> Projets sélectionnés · {String(PROJECTS.length).padStart(2, '0')}
+              Projets sélectionnés · {String(PROJECTS.length).padStart(2, '0')}
             </div>
             <ProjectorTitle>
               <h2 className="text-5xl font-black leading-[.95] tracking-[-.06em] text-mist md:text-7xl">
@@ -57,7 +57,7 @@ export const Portfolio: React.FC = () => {
                   {project.image ? (
                     <img src={project.image} alt={`${project.title} — aperçu`} loading={index === 0 ? 'eager' : 'lazy'} />
                   ) : (
-                    <div className="project-image-fallback"><Sparkles size={38} /><span>{project.title}</span></div>
+                    <div className="project-image-fallback"><Code2 size={38} /><span>{project.title}</span></div>
                   )}
                   <div className="project-image-shade" aria-hidden="true" />
                   <span className="project-index">{String(index + 1).padStart(2, '0')}</span>

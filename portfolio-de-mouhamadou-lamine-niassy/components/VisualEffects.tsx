@@ -218,7 +218,7 @@ export const TechMarquee: React.FC = () => (
       {[0, 1].map((group) => (
         <div className="tech-marquee-group" key={group} aria-hidden={group === 1 ? true : undefined}>
           {technologies.map((technology) => (
-            <span key={technology}>{technology}<i aria-hidden="true">✦</i></span>
+            <span key={technology}>{technology}<i aria-hidden="true">•</i></span>
           ))}
         </div>
       ))}
